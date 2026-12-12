@@ -84,6 +84,12 @@ const shopCategoryTiles: string[] = [
   "Accessories",
 ];
 
+const temporaryCategoryImages: Record<string, string> = {
+  Hoodies: "/images/category-hoodie-temp.svg",
+  "Bottom Wear": "/images/category-bottoms-temp.svg",
+  Accessories: "/images/category-accessories-temp.svg",
+};
+
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -793,20 +799,18 @@ export default function Home() {
                 <span className="mb-3 block text-center text-sm font-medium uppercase tracking-[-0.03em] text-[#F5F5F5] transition group-hover:text-[#D4D4D4] sm:text-base">
                   {item === "Oversized T-Shirts" ? "Oversized" : item === "Bottom Wear" ? "Bottoms" : item}
                 </span>
-                <span className="block overflow-hidden bg-[#111111]">
-                  {matchingProduct?.image_url ? (
-                    <img
-                      src={matchingProduct.image_url}
-                      alt={matchingProduct.name}
-                      loading="lazy"
-                      className="aspect-[4/5] w-full object-contain transition duration-500 group-hover:scale-[1.04]"
-                    />
-                  ) : (
-                    <span
-                      aria-hidden="true"
-                      className="aspect-[4/5] w-full bg-[#111111]"
-                    />
-                  )}
+                <span className="relative block aspect-[4/5] w-full overflow-hidden bg-[#111111]">
+                  <img
+                    src={matchingProduct?.image_url || temporaryCategoryImages[item] || fallbackImage}
+                    alt={matchingProduct?.name || `${item} temporary category preview`}
+                    loading="lazy"
+                    onError={(event) => {
+                      const image = event.currentTarget;
+                      image.onerror = null;
+                      image.src = temporaryCategoryImages[item] || fallbackImage;
+                    }}
+                    className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.04]"
+                  />
                 </span>
               </button>
             );
@@ -890,7 +894,7 @@ export default function Home() {
                           {product.name}
                         </Link>
                       </h3>
-                      <p className="mt-1 text-[10px] text-[#A3A3A3] sm:text-xs">{product.category}</p>
+
                     </div>
                     <p className="shrink-0 whitespace-nowrap text-xs font-semibold sm:text-sm">
                       ₹{product.price.toLocaleString("en-IN")}
@@ -1131,28 +1135,13 @@ export default function Home() {
                               {product.name}
                             </Link>
                           </h3>
-                          <p className="mt-1 text-[10px] text-[#A3A3A3] sm:text-xs">
-                            {product.category}
-                          </p>
+
                         </div>
 
                         <p className="whitespace-nowrap text-sm font-semibold">
                           ₹{product.price.toLocaleString("en-IN")}
                         </p>
                       </div>
-
-                      {product.description && (
-                        <p className="mt-3 text-xs leading-5 text-[#A3A3A3]">
-                          {product.description}
-                        </p>
-                      )}
-
-                      <Link
-                        href={`/products/${encodeURIComponent(product.id)}`}
-                        className="mt-5 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.12em] text-[#D4D4D4] transition hover:text-[#A3A3A3]"
-                      >
-                        VIEW PRODUCT <span aria-hidden="true">→</span>
-                      </Link>
 
                     </div>
                   </article>
