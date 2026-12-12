@@ -177,8 +177,7 @@ export default function Home() {
       const aPreferred = shopCategoryTiles.indexOf(a);
       const bPreferred = shopCategoryTiles.indexOf(b);
       if (aPreferred >= 0 && bPreferred >= 0) return aPreferred - bPreferred;
-      if (aPreferred >= 0) return -1;
-      if (bPreferred >= 0) return 1;
+      if (aPreferred >= 0) return -1;      if (bPreferred >= 0) return 1;
       return a.localeCompare(b);
     });
     return ["All", ...productCategories];
@@ -357,8 +356,7 @@ export default function Home() {
         <p className="sr-only">NOT MADE TO BLEND IN. MADE TO STAND OUT.</p>
         <div className="akura-announcement-track flex w-max items-center" aria-hidden="true">
           {Array.from({ length: 4 }, (_, index) => (
-            <span key={index} className="px-8 text-[10px] font-semibold tracking-[0.22em] sm:px-12 sm:text-xs">
-              NOT MADE TO BLEND IN. MADE TO STAND OUT.
+            <span key={index} className="px-8 text-[10px] font-semibold tracking-[0.22em] sm:px-12 sm:text-xs">              NOT MADE TO BLEND IN. MADE TO STAND OUT.
               <span className="mx-8 text-[#60A5FA]" aria-hidden="true">✳</span>
             </span>
           ))}
@@ -537,7 +535,6 @@ export default function Home() {
                 ))}
               </div>
             </div>
-
             <div className="mt-auto grid grid-cols-2 gap-3 border-t border-[#333333] pt-6">
               <Link href="/account" onClick={() => setMenuOpen(false)} className="py-2 text-sm font-semibold hover:text-[#D4D4D4]">My account ↗</Link>
               <Link href="/cart" onClick={() => setMenuOpen(false)} className="py-2 text-sm font-semibold hover:text-[#D4D4D4]">Shopping bag ↗</Link>
@@ -717,8 +714,7 @@ export default function Home() {
               <br />
               <span className="text-white/90">stand out.</span>
             </h1>
-            <p className="mt-7 max-w-md text-sm leading-6 text-white/90 sm:mt-9 sm:text-base">
-              Streetwear for the worlds you move in. Graphic culture, everyday uniforms and statement pieces—on your terms.
+            <p className="mt-7 max-w-md text-sm leading-6 text-white/90 sm:mt-9 sm:text-base">              Streetwear for the worlds you move in. Graphic culture, everyday uniforms and statement pieces—on your terms.
             </p>
             <a
               href="#shop"
@@ -795,17 +791,19 @@ export default function Home() {
                   {item === "Oversized T-Shirts" ? "Oversized" : item === "Bottom Wear" ? "Bottoms" : item}
                 </span>
                 <span className="block overflow-hidden bg-[#111111]">
-                  <img
-                    src={matchingProduct?.image_url || fallbackImage}
-                    alt={matchingProduct ? matchingProduct.name : `${item} category`}
-                    loading="lazy"
-                    onError={(event) => {
-                      const img = event.currentTarget;
-                      img.onerror = null;
-                      img.src = fallbackImage;
-                    }}
-                    className="aspect-[4/5] w-full object-contain transition duration-500 group-hover:scale-[1.04]"
-                  />
+                  {matchingProduct?.image_url ? (
+                    <img
+                      src={matchingProduct.image_url}
+                      alt={matchingProduct.name}
+                      loading="lazy"
+                      className="aspect-[4/5] w-full object-contain transition duration-500 group-hover:scale-[1.04]"
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="aspect-[4/5] w-full bg-[#111111]"
+                    />
+                  )}
                 </span>
               </button>
             );
@@ -897,8 +895,7 @@ export default function Home() {
                   </div>
                 </article>
               ))}
-          </div>
-        )}
+          </div>        )}
       </section>
 
       <section
@@ -1077,8 +1074,7 @@ export default function Home() {
           </div>
         )}
 
-        {loading && (
-          <p className="py-12 text-center text-sm text-[#A3A3A3]">
+        {loading && (          <p className="py-12 text-center text-sm text-[#A3A3A3]">
             Loading Akura collection...
           </p>
         )}
@@ -1257,8 +1253,7 @@ export default function Home() {
                 </div>
                 <form
                   className="flex w-full max-w-[260px] items-center border border-white/35 transition focus-within:border-[#60A5FA]"
-                  onSubmit={async (event) => {
-                    event.preventDefault();
+                  onSubmit={async (event) => {                    event.preventDefault();
                     if (newsletterSubmitting) return;
                     setNewsletterSubmitting(true);
                     setNewsletterMessage("");
